@@ -1,16 +1,9 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 
-import { overlaps } from '../common/utils/time.utils';
+import { combineDateAndClock, overlaps, zonedWeekday } from '../common/utils/time.utils';
 import { PrismaService } from '../prisma/prisma.service';
 import { CriarBloqueioDisponibilidadeDto } from './dto/criar-bloqueio-disponibilidade.dto';
 import { CriarDisponibilidadeSemanalDto } from './dto/criar-disponibilidade-semanal.dto';
-
-function combineDateAndClock(date: Date, clock: string): Date {
-  const [hour, minute] = clock.split(':').map(Number);
-  const combined = new Date(date);
-  combined.setHours(hour, minute, 0, 0);
-  return combined;
-}
 
 @Injectable()
 export class DisponibilidadeService {
@@ -176,7 +169,7 @@ export class DisponibilidadeService {
       const day = new Date(input.inicioBusca);
       day.setDate(day.getDate() + offset);
       const dayAvailabilities = weeklyAvailabilities.filter(
-        (item) => item.weekday === day.getDay(),
+        (item) => item.weekday === zonedWeekday(day),
       );
 
       for (const availability of dayAvailabilities) {

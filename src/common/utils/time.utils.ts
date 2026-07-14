@@ -46,6 +46,10 @@ export function overlaps(
   return isBefore(firstStart, secondEnd) && isAfter(firstEnd, secondStart);
 }
 
+export function zonedWeekday(date: Date): number {
+  return toZonedTime(date, APP_TIMEZONE).getDay();
+}
+
 export function clockLabel(date: Date): string {
   return format(toZonedTime(date, APP_TIMEZONE), "EEEE 'as' HH:mm", {
     locale: ptBR,

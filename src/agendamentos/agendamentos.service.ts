@@ -9,8 +9,10 @@ import {
 import { MessageKindValue } from '../common/enums';
 import {
   clockLabel,
+  combineDateAndClock,
   formatInAppTimezone,
   shortDateTimeLabel,
+  zonedWeekday,
 } from '../common/utils/time.utils';
 import { DisponibilidadeService } from '../disponibilidade/disponibilidade.service';
 import { MensageriaService } from '../mensageria/mensageria.service';
@@ -379,10 +381,8 @@ export class AgendamentosService {
 
     let cursor = new Date(startReference);
     while (cursor <= generationEnd) {
-      if (cursor.getDay() === schedule.weekday) {
-        const candidateStart = new Date(cursor);
-        const [hour, minute] = schedule.startTime.split(':').map(Number);
-        candidateStart.setHours(hour, minute, 0, 0);
+      if (zonedWeekday(cursor) === schedule.weekday) {
+        const candidateStart = combineDateAndClock(cursor, schedule.startTime);
         const candidateEnd = new Date(candidateStart);
         candidateEnd.setMinutes(candidateEnd.getMinutes() + schedule.durationMinutes);
 
